@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grade 9 History — Unit 5 Interactive Quiz</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Noto Sans Ethiopic for crisp Amharic rendering -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+Ethiopic:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for clean UI Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'Noto Sans Ethiopic', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#eef2ff',
+                            100: '#e0e7ff',
+                            500: '#6366f1',
+                            600: '#4f46e5',
+                            700: '#4338ca',
+                            900: '#312e81',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col selection:bg-indigo-100 selection:text-indigo-900">
+
+    <!-- Top Navigation Header -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-landmark text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-base sm:text-lg font-bold text-slate-900 leading-tight">Grade 9 History</h1>
+                    <p class="text-xs text-slate-500 font-medium">Unit 5: Peoples & States of Africa to 1500</p>
+                </div>
+            </div>
+
+            <!-- Narrator & Teacher Portal Controls -->
+            <div class="flex items-center space-x-2 sm:space-x-3">
+                <button id="narratorToggleBtn" onclick="toggleNarrator()" title="Toggle British Female Narrator"
+                    class="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition border border-indigo-200">
+                    <i id="narratorIcon" class="fa-solid fa-volume-high"></i>
+                    <span class="hidden sm:inline" id="narratorLabel">Narrator: ON</span>
+                </button>
+
+                <button onclick="openTeacherDashboard()"
+                    class="flex items-center space-x-2 px-3 py-2 rounded-xl text-xs sm:text-sm font-semibold bg-slate-100 text-slate-700 hover:bg-slate-200 transition border border-slate-200">
+                    <i class="fa-solid fa-chalkboard-user text-indigo-600"></i>
+                    <span>Teacher Portal</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Custom Notification Banner (Replaces alert) -->
+    <div id="toastBanner" class="fixed bottom-5 right-5 z-50 hidden max-w-sm bg-slate-900 text-white px-5 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center space-x-3 transition-all duration-300">
+        <i id="toastIcon" class="fa-solid fa-circle-info text-indigo-400 text-lg"></i>
+        <p id="toastMessage" class="text-sm font-medium"></p>
+    </div>
+
+    <!-- Main Container -->
+    <main class="flex-grow max-w-4xl w-full mx-auto px-4 sm:px-6 py-6 sm:py-10">
+
+        <!-- VIEW 1: WELCOME & IDENTIFICATION SCREEN -->
+        <section id="welcomeScreen" class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+            <div class="bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-700 px-6 py-8 sm:px-10 sm:py-12 text-white relative overflow-hidden">
+                <div class="relative z-10 max-w-2xl">
+                    <span class="inline-flex items-center px-3 py-1 rounded-full text-xs font-semibold bg-white/20 backdrop-blur-sm text-white mb-4">
+                        <i class="fa-solid fa-graduation-cap mr-2"></i> Official Interactive Assessment
+                    </span>
+                    <h2 class="text-2xl sm:text-4xl font-extrabold tracking-tight mb-3">
+                        Peoples & States of Africa to 1500
+                    </h2>
+                    <p class="text-indigo-100 text-sm sm:text-base leading-relaxed">
+                        Test your mastery of Unit 5 with 45 comprehensive questions, instant irreversible feedback, bilingual English & Amharic explanations, and a British voice narrator.
+                    </p>
+                </div>
+                <!-- Decorative background icon -->
+                <i class="fa-solid fa-earth-africa text-white/10 text-9xl absolute -right-6 -bottom-8 pointer-events-none"></i>
+            </div>
+
+            <div class="p-6 sm:p-10">
+                <!-- Student Identification Form -->
+                <div class="max-w-xl mx-auto">
+                    <h3 class="text-lg font-bold text-slate-900 mb-1 flex items-center">
+                        <i class="fa-solid fa-id-card text-indigo-600 mr-2.5"></i> Student Identification
+                    </h3>
+                    <p class="text-sm text-slate-500 mb-6">Please enter your full name and student ID number before starting the assessment.</p>
+
+                    <div class="space-y-4">
+                        <div>
+                            <label for="studentName" class="block text-sm font-semibold text-slate-700 mb-1.5">Full Name <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="studentName" placeholder="e.g., Abebe Kebede"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-slate-900 font-medium bg-slate-50 focus:bg-white">
+                            </div>
+                        </div>
+
+                        <div>
+                            <label for="studentId" class="block text-sm font-semibold text-slate-700 mb-1.5">Student ID Number <span class="text-rose-500">*</span></label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
+                                    <i class="fa-solid fa-hashtag"></i>
+                                </span>
+                                <input type="text" id="studentId" placeholder="e.g., G9-2026-042"
+                                    class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-300 focus:ring-2 focus:ring-indigo-500 focus:border-indigo-500 outline-none transition text-slate-900 font-medium bg-slate-50 focus:bg-white">
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quiz Rules Summary -->
+                    <div class="mt-6 bg-amber-50 border border-amber-200 rounded-2xl p-4 flex items-start space-x-3">
+                        <i class="fa-solid fa-circle-exclamation text-amber-600 mt-0.5"></i>
+                        <div class="text-xs sm:text-sm text-amber-900 space-y-1">
+                            <p class="font-bold">Important Assessment Rules:</p>
+                            <ul class="list-disc list-inside space-y-0.5 text-amber-800">
+                                <li>All <strong>45 questions</strong> are included in this assessment.</li>
+                                <li>Once you select an option, your choice is <strong>irreversible</strong> and immediately graded.</li>
+                                <li>Read the detailed <strong>English & Amharic</strong> explanations after each question.</li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <button onclick="startQuiz()"
+                        class="mt-8 w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-bold text-base sm:text-lg shadow-lg shadow-indigo-200 hover:shadow-xl transition transform active:scale-[0.99] flex items-center justify-center space-x-2">
+                        <span>Start Assessment</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 2: ACTIVE QUIZ INTERFACE -->
+        <section id="quizScreen" class="hidden space-y-6">
+            <!-- Student Info & Live Score Bar -->
+            <div class="bg-white rounded-2xl p-4 sm:px-6 shadow-sm border border-slate-200 flex flex-wrap items-center justify-between gap-4">
+                <div class="flex items-center space-x-3">
+                    <div class="w-9 h-9 rounded-full bg-indigo-100 text-indigo-700 font-bold flex items-center justify-center text-sm">
+                        <i class="fa-solid fa-user-graduate"></i>
+                    </div>
+                    <div>
+                        <p id="displayStudentName" class="text-sm font-bold text-slate-900">Student Name</p>
+                        <p id="displayStudentId" class="text-xs text-slate-500">ID: ---</p>
+                    </div>
+                </div>
+
+                <div class="flex items-center space-x-4 sm:space-x-6">
+                    <div class="text-right">
+                        <p class="text-xs text-slate-500 font-medium">Answered</p>
+                        <p class="text-sm font-bold text-slate-900"><span id="answeredCount">0</span> / 45</p>
+                    </div>
+                    <div class="h-8 w-px bg-slate-200"></div>
+                    <div class="text-right">
+                        <p class="text-xs text-slate-500 font-medium">Current Score</p>
+                        <p class="text-sm font-bold text-emerald-600"><span id="liveScore">0</span> pts</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Progress Bar & Question Navigator -->
+            <div class="bg-white rounded-2xl p-4 sm:p-5 shadow-sm border border-slate-200">
+                <div class="flex items-center justify-between text-xs font-semibold text-slate-600 mb-2">
+                    <span>Question <span id="currentQNum">1</span> of 45</span>
+                    <span id="progressPercent">2% Completed</span>
+                </div>
+                <div class="w-full bg-slate-100 rounded-full h-2.5 overflow-hidden mb-4">
+                    <div id="progressBar" class="bg-gradient-to-r from-indigo-500 to-violet-600 h-2.5 rounded-full transition-all duration-300" style="width: 2.2%"></div>
+                </div>
+
+                <!-- Scrollable Quick Question Map -->
+                <div class="flex items-center space-x-1.5 overflow-x-auto pb-2 pt-1" id="questionPillContainer">
+                    <!-- Pills injected dynamically -->
+                </div>
+            </div>
+
+            <!-- Question Card -->
+            <div class="bg-white rounded-3xl shadow-lg border border-slate-100 p-6 sm:p-8 transition-all">
+                <!-- Question Header & Audio Replay -->
+                <div class="flex items-start justify-between gap-4 mb-6">
+                    <div class="flex items-center space-x-2.5">
+                        <span id="qBadge" class="px-3 py-1 rounded-xl bg-indigo-600 text-white font-bold text-sm shadow-sm">
+                            Q1
+                        </span>
+                        <span id="qStatusBadge" class="hidden px-3 py-1 rounded-xl text-xs font-bold">
+                            <!-- Status injected dynamically -->
+                        </span>
+                    </div>
+
+                    <button onclick="speakCurrentQuestion()" title="Listen to British Narrator"
+                        class="flex items-center space-x-2 px-3.5 py-2 rounded-xl bg-violet-50 hover:bg-violet-100 text-violet-700 font-semibold text-xs sm:text-sm transition border border-violet-200 shrink-0">
+                        <i class="fa-solid fa-ear-listen"></i>
+                        <span>Read Aloud</span>
+                    </button>
+                </div>
+
+                <!-- Question Prompt -->
+                <h2 id="questionText" class="text-lg sm:text-xl font-bold text-slate-900 leading-snug mb-6">
+                    Loading question...
+                </h2>
+
+                <!-- Clickable Option Buttons -->
+                <div id="optionsContainer" class="space-y-3">
+                    <!-- Options A, B, C, D injected dynamically -->
+                </div>
+
+                <!-- Instant Feedback & Bilingual Explanation Drawer -->
+                <div id="feedbackBox" class="hidden mt-6 rounded-2xl p-5 sm:p-6 border transition-all duration-300">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center space-x-2.5">
+                            <i id="feedbackIcon" class="text-xl"></i>
+                            <h4 id="feedbackTitle" class="font-extrabold text-base sm:text-lg"></h4>
+                        </div>
+                        <button onclick="speakExplanation()" class="text-xs font-semibold px-3 py-1.5 rounded-lg bg-white/80 hover:bg-white text-slate-700 border border-slate-200 shadow-sm flex items-center space-x-1.5 transition">
+                            <i class="fa-solid fa-volume-up text-indigo-600"></i>
+                            <span>Narrate Explanation</span>
+                        </button>
+                    </div>
+
+                    <!-- English Explanation -->
+                    <div class="mb-4">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-slate-800 text-white mb-1.5">English Explanation</span>
+                        <p id="explanationEn" class="text-sm sm:text-base text-slate-800 leading-relaxed"></p>
+                    </div>
+
+                    <!-- Amharic Explanation -->
+                    <div class="pt-3 border-t border-slate-200/70">
+                        <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2 py-0.5 rounded bg-indigo-700 text-white mb-1.5">የአማርኛ ማብራሪያ (Amharic)</span>
+                        <p id="explanationAm" class="text-sm sm:text-base text-slate-800 leading-relaxed font-medium"></p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Navigation Controls (Back, Skip/Jump Next, Submit) -->
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+                <button id="prevBtn" onclick="prevQuestion()"
+                    class="px-5 py-3.5 rounded-2xl bg-white hover:bg-slate-100 text-slate-700 font-bold text-sm border border-slate-300 shadow-sm disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center space-x-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>Back</span>
+                </button>
+
+                <div class="flex items-center space-x-3 ml-auto">
+                    <button id="skipBtn" onclick="nextQuestion()"
+                        class="px-5 py-3.5 rounded-2xl bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-bold text-sm border border-indigo-200 transition flex items-center space-x-2">
+                        <span id="nextBtnLabel">Jump Next / Skip</span>
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </button>
+
+                    <button id="submitQuizBtn" onclick="submitQuiz()"
+                        class="px-6 py-3.5 rounded-2xl bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold text-sm shadow-lg shadow-emerald-200 transition flex items-center space-x-2">
+                        <i class="fa-solid fa-paper-plane"></i>
+                        <span>Submit Quiz</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 3: FINAL RESULTS & EMAIL SUBMISSION -->
+        <section id="resultsScreen" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-100 overflow-hidden">
+                <div class="bg-gradient-to-r from-indigo-600 to-violet-700 px-6 py-8 sm:px-10 text-white text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-md mx-auto flex items-center justify-center text-3xl mb-4 shadow-inner">
+                        <i class="fa-solid fa-trophy text-amber-300"></i>
+                    </div>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold mb-1">Assessment Completed!</h2>
+                    <p id="resultStudentBanner" class="text-indigo-100 text-sm sm:text-base font-medium">Student Name • ID</p>
+                </div>
+
+                <div class="p-6 sm:p-10">
+                    <!-- Score Metrics Grid -->
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Final Score</p>
+                            <p id="finalScoreFraction" class="text-2xl sm:text-3xl font-extrabold text-indigo-600 mt-1">0 / 45</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-semibold text-slate-500 uppercase">Percentage</p>
+                            <p id="finalPercentage" class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">0%</p>
+                        </div>
+                        <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-semibold text-emerald-700 uppercase">Correct</p>
+                            <p id="finalCorrect" class="text-2xl sm:text-3xl font-extrabold text-emerald-600 mt-1">0</p>
+                        </div>
+                        <div class="bg-rose-50 border border-rose-200 rounded-2xl p-4 text-center">
+                            <p class="text-xs font-semibold text-rose-700 uppercase">Incorrect / Skipped</p>
+                            <p id="finalWrong" class="text-2xl sm:text-3xl font-extrabold text-rose-600 mt-1">0</p>
+                        </div>
+                    </div>
+
+                    <!-- Grade Remark Box -->
+                    <div id="gradeRemarkBox" class="rounded-2xl p-5 mb-8 text-center border">
+                        <h3 id="gradeLetter" class="text-xl font-extrabold mb-1">Grade: A</h3>
+                        <p id="gradeMessage" class="text-sm font-medium"></p>
+                    </div>
+
+                    <!-- Primary Action: Email Score to Teacher -->
+                    <div class="bg-indigo-50 border border-indigo-200 rounded-2xl p-5 sm:p-6 mb-6">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                            <div>
+                                <h4 class="font-bold text-indigo-950 text-base flex items-center">
+                                    <i class="fa-solid fa-envelope-circle-check text-indigo-600 mr-2 text-lg"></i>
+                                    Send Official Score to Teacher
+                                </h4>
+                                <p class="text-xs sm:text-sm text-indigo-800 mt-1">
+                                    Recipient: <span class="font-mono font-semibold underline">mesayferedegn2@gmail.com</span>
+                                </p>
+                            </div>
+                            <button onclick="sendScoreViaEmail()"
+                                class="px-6 py-3.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm shadow-md transition flex items-center justify-center space-x-2 shrink-0">
+                                <i class="fa-solid fa-paper-plane"></i>
+                                <span>Send Score via Email</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Secondary Actions -->
+                    <div class="flex flex-wrap items-center justify-center gap-3">
+                        <button onclick="reviewAnswers()"
+                            class="px-5 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-sm transition flex items-center space-x-2">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                            <span>Review All 45 Questions</span>
+                        </button>
+                        <button onclick="openTeacherDashboard()"
+                            class="px-5 py-3 rounded-xl bg-violet-100 hover:bg-violet-200 text-violet-800 font-bold text-sm transition flex items-center space-x-2">
+                            <i class="fa-solid fa-table-list"></i>
+                            <span>View Teacher Results Log</span>
+                        </button>
+                        <button onclick="retakeQuiz()"
+                            class="px-5 py-3 rounded-xl border border-slate-300 hover:bg-slate-50 text-slate-700 font-bold text-sm transition flex items-center space-x-2">
+                            <i class="fa-solid fa-rotate-right"></i>
+                            <span>New Student / Retake</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- VIEW 4: TEACHER NOTIFICATION / RESULTS DASHBOARD -->
+        <section id="teacherScreen" class="hidden space-y-6">
+            <div class="bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+                <div class="bg-slate-900 px-6 py-6 sm:px-8 text-white flex flex-wrap items-center justify-between gap-4">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-400">Instructor Portal</span>
+                        <h2 class="text-xl sm:text-2xl font-extrabold flex items-center mt-0.5">
+                            <i class="fa-solid fa-chalkboard-user mr-2.5 text-indigo-400"></i>
+                            Student Submissions & Results Dashboard
+                        </h2>
+                    </div>
+                    <button onclick="closeTeacherDashboard()"
+                        class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-semibold transition flex items-center space-x-2">
+                        <i class="fa-solid fa-arrow-left"></i>
+                        <span>Back to Quiz</span>
+                    </button>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Summary Stats -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-6">
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Total Submissions</p>
+                            <p id="teacherTotalSubs" class="text-2xl font-extrabold text-slate-900 mt-1">0</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Class Average Score</p>
+                            <p id="teacherAvgScore" class="text-2xl font-extrabold text-indigo-600 mt-1">0%</p>
+                        </div>
+                        <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4">
+                            <p class="text-xs font-bold text-slate-500 uppercase">Instructor Email</p>
+                            <p class="text-sm font-mono font-bold text-slate-800 mt-2 truncate">mesayferedegn2@gmail.com</p>
+                        </div>
+                    </div>
+
+                    <!-- Action Toolbar -->
+                    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+                        <h3 class="font-bold text-slate-800 text-base">Recorded Student Attempts</h3>
+                        <div class="flex items-center space-x-2">
+                            <button onclick="exportResultsCSV()"
+                                class="px-3.5 py-2 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-xs font-bold transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-file-csv"></i>
+                                <span>Export CSV</span>
+                            </button>
+                            <button onclick="clearTeacherRecords()"
+                                class="px-3.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold transition flex items-center space-x-1.5">
+                                <i class="fa-solid fa-trash-can"></i>
+                                <span>Clear Log</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Responsive Table -->
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-600 text-xs uppercase font-bold border-b border-slate-200">
+                                    <th class="py-3.5 px-4">Student Name</th>
+                                    <th class="py-3.5 px-4">ID Number</th>
+                                    <th class="py-3.5 px-4">Score</th>
+                                    <th class="py-3.5 px-4">Percentage</th>
+                                    <th class="py-3.5 px-4">Date & Time</th>
+                                    <th class="py-3.5 px-4 text-right">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody id="teacherTableBody" class="divide-y divide-slate-200 text-sm">
+                                <!-- Rows injected dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-5 text-center text-xs text-slate-500">
+        <p>Grade 9 History — Unit 5 Interactive Assessment • Designed for Comprehensive Learning</p>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC & COMPLETE 45-QUESTION DATASET -->
+    <script>
+        /**
+         * Complete Dataset of 45 Multiple Choice Questions from Grade 9 History Unit 5
+         * Each item includes:
+         * - id: 1 to 45
+         * - question: Exact question prompt
+         * - options: Array of 4 alternatives (A, B, C, D)
+         * - correctIndex: 0=A, 1=B, 2=C, 3=D (Verified against official Answer Key)
+         * - explanationEn: Detailed English explanation
+         * - explanationAm: Detailed Amharic explanation
+         */
+        const quizData = [
+            {
+                id: 1,
+                question: "Which African language super-family has the most significant number of speakers across the continent?",
+                options: ["Niger-Congo", "Afro-Asiatic", "Nilo-Saharan", "Khoisan"],
+                correctIndex: 0,
+                explanationEn: "The Niger-Congo super-family is the largest language family in Africa in terms of geographical area, number of distinct languages, and total speakers, encompassing the widespread Bantu languages across sub-Saharan Africa.",
+                explanationAm: "የኒጀር-ኮንጎ (Niger-Congo) የቋንቋ ልዕለ-ቤተሰብ በአፍሪካ ውስጥ በተናጋሪዎች ብዛት፣ በቋንቋዎች ልዩነት እና በሚሸፍነው መልክዓ ምድራዊ ስፋት ትልቁ ሲሆን ከሰሃራ በታች የሚገኙ የባንቱ ቋንቋዎችንም ያጠቃልላል።"
+            },
+            {
+                id: 2,
+                question: "Which West African empire was founded by Sundiata Keita of the Mandinka people?",
+                options: ["Mali Empire", "Ancient Ghana", "Songhai Empire", "Kanem-Bornu"],
+                correctIndex: 0,
+                explanationEn: "Sundiata Keita united the Mandinka chiefdoms and defeated Sumanguru Kante of the Susu kingdom around 1235 AD to establish the powerful Mali Empire.",
+                explanationAm: "ሱንዲያታ ኬይታ የማንዲንካ ሕዝቦችን በማስተባበር እና የሱሱ ንጉሥ የነበረውን ሱማንጉሩ ካንቴን በ1235 ዓ.ም ገደማ በማሸነፍ ታላቁን የማሊ ግዛት (Mali Empire) መሠረተ።"
+            },
+            {
+                id: 3,
+                question: "What was the primary economic base that enabled the ancient Ghana Empire to build its vast power?",
+                options: ["The Trans-Saharan trade", "The Trans-Atlantic slave trade", "Industrial manufacturing", "Maritime trade with Europe"],
+                correctIndex: 0,
+                explanationEn: "Ancient Ghana grew wealthy and powerful by controlling and taxing the lucrative Trans-Saharan caravan trade, particularly the exchange of West African gold for North African salt.",
+                explanationAm: "ጥንታዊው የጋና ግዛት ሀብታምና ኃያል መሆን የቻለው የትራንስ-ሰሃራ የንግድ መስመርን በመቆጣጠር፣ በተለይም ከምዕራብ አፍሪካ የሚወጣውን ወርቅ እና ከሰሜን አፍሪካ የሚመጣውን ጨው ንግድ ቀረጥ በመሰብሰብ ነው።"
+            },
+            {
+                id: 4,
+                question: "Who were the Mamluks of Egypt?",
+                options: [
+                    "Soldiers of Turkish origin who established their own dynasty ruling Egypt from 1250 to 1517",
+                    "Arab religious leaders who migrated from Mecca",
+                    "European explorers who crossed the Sahara",
+                    "Indigenous peasants who revolted against pharaohs"
+                ],
+                correctIndex: 0,
+                explanationEn: "The Mamluks were originally enslaved soldiers of Turkish and Circassian origin who served the Ayyubid sultans, eventually overthrowing them in 1250 to establish a powerful military dynasty in Egypt and Syria until 1517.",
+                explanationAm: "ማምሉኮች መነሻቸው ከቱርክ አካባቢ የመጡና በአዩቢድ ሱልጣኖች ሥር ያገለግሉ የነበሩ ወታደሮች ሲሆኑ፣ በ1250 ዓ.ም ሥልጣኑን በመያዝ እስከ 1517 ዓ.ም ድረስ ግብፅን የገዛ የራሳቸውን ሥርወ-መንግሥት መሥርተዋል።"
+            },
+            {
+                id: 5,
+                question: "What major impact did the Trans-Saharan trade have on West Africa?",
+                options: [
+                    "It facilitated the spread of Islam and built robust economic and political systems",
+                    "It caused the total depopulation of the Sahara desert",
+                    "It introduced European industrial machinery",
+                    "It replaced agriculture entirely with maritime fishing"
+                ],
+                correctIndex: 0,
+                explanationEn: "Beyond generating immense wealth, the Trans-Saharan trade connected West Africa to the Islamic world, facilitating the peaceful spread of Islam, literacy, scholarship, and strong centralized states.",
+                explanationAm: "የትራንስ-ሰሃራ ንግድ ከፍተኛ ሀብት ከማስገኘቱ ባሻገር የእስልምና ሃይማኖት እንዲስፋፋ፣ የንባብና የትምህርት ማዕከላት እንዲያድጉ እንዲሁም ጠንካራ ኢኮኖሚያዊና ፖለቲካዊ ሥርዓቶች እንዲገነቡ አድርጓል።"
+            },
+            {
+                id: 6,
+                question: "Where did the San people traditionally live before being pushed to the Kalahari Desert by European settlers?",
+                options: [
+                    "Parts of present-day Angola and Namibia",
+                    "The Nile Delta of Egypt",
+                    "The Horn of Africa coastline",
+                    "The Congo River basin"
+                ],
+                correctIndex: 0,
+                explanationEn: "The San (hunter-gatherers) originally inhabited wide areas of southern Africa, including parts of present-day Angola, Namibia, and South Africa, before Bantu migrations and European colonization pushed them into the arid Kalahari Desert.",
+                explanationAm: "የሳን (San) ሕዝቦች በአውሮፓውያን ሰፋሪዎች ወደ ካላሃሪ በረሃ ከመገፋታቸው በፊት በአሁኗ አንጎላ እና ናሚቢያ አካባቢዎች እንዲሁም በደቡባዊ አፍሪካ ሰፊ ግዛቶች ይኖሩ ነበር።"
+            },
+            {
+                id: 7,
+                question: "What was the primary motivation for Prince Henry the Navigator and Portuguese explorers in initiating maritime voyages along West Africa?",
+                options: [
+                    "To bypass Muslim North Africa and gain direct access to West African gold",
+                    "To establish democratic governments in Africa",
+                    "To search for ice and snow in the tropics",
+                    "To colonize North American territories"
+                ],
+                correctIndex: 0,
+                explanationEn: "Portugal sought to bypass North African Muslim middlemen who controlled the Trans-Saharan gold trade by sailing directly along the Atlantic coast of West Africa to reach gold sources and find a sea route to Asia.",
+                explanationAm: "ልዑል ሄንሪ እና ፖርቹጋላውያን አሳሾች በምዕራብ አፍሪካ ጠረፍ ጉዞ የጀመሩበት ዋና ዓላማ የሰሜን አፍሪካ ሙስሊም ነጋዴዎችን በማለፍ የምዕራብ አፍሪካን ወርቅ በቀጥታ ለማግኘት እና ወደ እስያ የሚወስድ የባሕር መስመር ለመፈለግ ነበር።"
+            },
+            {
+                id: 8,
+                question: "What was the capital city of the Mali Empire that became a renowned center of Islamic learning and culture?",
+                options: ["Timbuktu", "Kumbi Saleh", "Gao", "Tenochtitlan"],
+                correctIndex: 0,
+                explanationEn: "Timbuktu flourished under the Mali Empire (especially during Mansa Musa's reign) as both a major commercial hub and a world-famous center of Islamic scholarship, housing Sankore University and thousands of manuscripts.",
+                explanationAm: "ቲምቡክቱ (Timbuktu) በማሊ ግዛት ዘመን (በተለይ በማንሳ ሙሳ አገዛዝ) ታላቅ የንግድ መናኸሪያ ከመሆኗ ባለፈ የእስልምና ትምህርት፣ ባህል እና የጥንታዊ መጻሕፍት ማዕከል በመሆን ታዋቂ ነበረች።"
+            },
+            {
+                id: 9,
+                question: "Which European country established early coastal contacts with West Africa by building the Elmina Castle in 1482?",
+                options: ["Portugal", "Britain", "France", "Netherlands"],
+                correctIndex: 0,
+                explanationEn: "In 1482, Portuguese explorers constructed São Jorge da Mina (Elmina Castle) on the Gold Coast (modern-day Ghana) as their first permanent trading post in sub-Saharan Africa.",
+                explanationAm: "ፖርቹጋል በ1482 ዓ.ም በጎልድ ኮስት (የአሁኗ ጋና) የኤልሚና ግንብን (Elmina Castle) በመገንባት ከምዕራብ አፍሪካ ጠረፍ ጋር ቀደምት የንግድ ግንኙነት የመሠረተች የአውሮፓ ሀገር ናት።"
+            },
+            {
+                id: 10,
+                question: "What was the name of the ancient city and capital of the Funj Sultanate established in 1504?",
+                options: ["Sennar", "Cairo", "Khartoum", "Axum"],
+                correctIndex: 0,
+                explanationEn: "Established in 1504 by Amara Dunqas along the Blue Nile in present-day Sudan, the Funj Sultanate made the city of Sennar its political and economic capital.",
+                explanationAm: "በ1504 ዓ.ም በሰሜን ምሥራቅ አፍሪካ (በአሁኗ ሱዳን) የተመሠረተው የፉንጅ ሱልጣኔት (Funj Sultanate) ዋና ከተማ ሴናር (Sennar) ትባል ነበር።"
+            },
+            {
+                id: 11,
+                question: "Which African language super-family includes the Khoikhoi and San branches characterized by clicking sounds?",
+                options: ["Khoisan", "Niger-Congo", "Nilo-Saharan", "Afro-Asiatic"],
+                correctIndex: 0,
+                explanationEn: "The Khoisan super-family, spoken primarily in southern Africa by the Khoikhoi and San peoples, is famous among linguists for its distinctive use of implosive 'click' consonants.",
+                explanationAm: "የኮይሳን (Khoisan) የቋንቋ ልዕለ-ቤተሰብ በደቡባዊ አፍሪካ የሚኖሩትን የኮይኮይ እና የሳን ሕዝቦች ቋንቋዎች የሚያካትት ሲሆን በልዩ የጠቅታ (clicking) ድምጾቹ ይታወቃል።"
+            },
+            {
+                id: 12,
+                question: "How many super-families are African languages classified into by linguists?",
+                options: ["Two", "Four", "Six", "Ten"],
+                correctIndex: 1,
+                explanationEn: "Linguists (following Joseph Greenberg's classification) group indigenous African languages into four major super-families: Niger-Congo, Afro-Asiatic, Nilo-Saharan, and Khoisan.",
+                explanationAm: "የቋንቋ ምሁራን የአፍሪካን ቋንቋዎች በአራት ዋና ዋና ልዕለ-ቤተሰቦች ይከፍሏቸዋል፤ እነሱም ኒጀር-ኮንጎ፣ አፍሮ-እስያቲክ፣ ናይሎ-ሰሃራን እና ኮይሳን ናቸው።"
+            },
+            {
+                id: 13,
+                question: "Which language sub-group of the Afro-Asiatic super-family is spoken exclusively in Ethiopia?",
+                options: ["Semitic", "Omotic", "Chadic", "Berber"],
+                correctIndex: 1,
+                explanationEn: "Within the Afro-Asiatic super-family, the Omotic branch (including languages such as Wolaytta, Gamo, Kafa, and Hadiyya) is spoken exclusively in southwestern Ethiopia along the Omo River basin.",
+                explanationAm: "ከአፍሮ-እስያቲክ የቋንቋ ልዕለ-ቤተሰብ ቅርንጫፎች መካከል ኦሞቲክ (Omotic) በኢትዮጵያ ውስጥ ብቻ (በተለይም በኦሞ ወንዝ ተፋሰስ አካባቢ) የሚነገር የቋንቋ ንዑስ-ቡድን ነው።"
+            },
+            {
+                id: 14,
+                question: "In which century was the Funj Sultanate established in northeast Africa?",
+                options: ["Fourteenth century", "Sixteenth century", "Nineteenth century", "Twentieth century"],
+                correctIndex: 1,
+                explanationEn: "The Funj Sultanate was founded in 1504 AD, which falls at the very beginning of the sixteenth century (1501–1600).",
+                explanationAm: "የፉንጅ ሱልጣኔት የተመሠረተው በ1504 ዓ.ም ሲሆን ይህም በአሥራ ስድስተኛው ክፍለ ዘመን (Sixteenth century) መጀመሪያ ላይ ይገኛል።"
+            },
+            {
+                id: 15,
+                question: "Which people founded the ancient Ghana Empire in the fourth century AD?",
+                options: ["The Mandinka people", "The Soninke people", "The Songhai people", "The Shona people"],
+                correctIndex: 1,
+                explanationEn: "The Soninke people (a northern Mande-speaking group) established the Kingdom of Wagadu, known to Arab traders as the Ghana Empire, around the 4th century AD.",
+                explanationAm: "ጥንታዊውን የጋና ግዛት በአራተኛው ክፍለ ዘመን ዓ.ም የመሠረቱት የሶኒንኬ (Soninke) ሕዝቦች ናቸው።"
+            },
+            {
+                id: 16,
+                question: "Which West African empire was defeated by a Moroccan army at the battle of Tondibi in 1591?",
+                options: ["Ancient Ghana", "Songhai Empire", "Mali Empire", "Kanem-Bornu"],
+                correctIndex: 1,
+                explanationEn: "In 1591, Sultan Ahmad al-Mansur of Morocco sent an army equipped with firearms across the Sahara, defeating the Songhai Empire at the Battle of Tondibi and bringing its golden age to an end.",
+                explanationAm: "በ1591 ዓ.ም በቶንዲቢ (Tondibi) ጦርነት ዘመናዊ የጦር መሣሪያ በታጠቀው የሞሮኮ ሠራዊት ተሸንፎ የወደቀው የምዕራብ አፍሪካ ግዛት የሶንጋይ ግዛት (Songhai Empire) ነው።"
+            },
+            {
+                id: 17,
+                question: "What term refers to the trade-in commodities (such as palm oil and cash crops) conducted between Africans and European merchants after the abolition of the slave trade?",
+                options: ["Triangular trade", "'Legitimate' commerce", "Piratic slave trade", "Barter commerce"],
+                correctIndex: 1,
+                explanationEn: "Following the 19th-century abolition of the Atlantic slave trade, trade shifted to agricultural and raw commodities like palm oil, groundnuts, and ivory, which Europeans termed 'legitimate' commerce.",
+                explanationAm: "የባሪያ ንግድ ከተወገደ በኋላ በአፍሪካውያን እና በአውሮፓውያን ነጋዴዎች መካከል እንደ ዘንባባ ዘይት (palm oil) ባሉ የግብርና ምርቶች ላይ የተመሠረተው የንግድ ልውውጥ 'ሕጋዊ ንግድ' ('Legitimate' commerce) ይባላል።"
+            },
+            {
+                id: 18,
+                question: "Who was the famous king of Mali who made an elaborate pilgrimage to Mecca and expanded Islam?",
+                options: ["Sundiata Keita", "Mansa Musa", "Sunni Ali", "Askia Muhammad"],
+                correctIndex: 1,
+                explanationEn: "Mansa Musa (reigned c. 1312–1337) undertook a legendary Hajj pilgrimage to Mecca in 1324–1325 with vast amounts of gold, showcasing Mali's wealth to the world and promoting Islamic education and architecture.",
+                explanationAm: "ማንሳ ሙሳ (Mansa Musa) በ1324 ዓ.ም እጅግ ብዙ ወርቅ ይዞ ወደ መካ ታላቅ የሐጅ ጉዞ በማድረግ የማሊን ሀብት በዓለም ያስተዋወቀ እና እስልምናን ያስፋፋ ዝነኛ የማሊ ንጉሥ ነው።"
+            },
+            {
+                id: 19,
+                question: "Which medieval African city and trading empire was renowned for its massive circular stone walls and stone houses?",
+                options: ["Timbuktu", "Great Zimbabwe", "Kumbi Saleh", "Gao"],
+                correctIndex: 1,
+                explanationEn: "Great Zimbabwe (meaning 'Great Houses of Stone' in Shona) was built between the 11th and 15th centuries using sophisticated dry-stone masonry without mortar, serving as a major gold and ivory trading capital.",
+                explanationAm: "ታላቋ ዚምባብዌ (Great Zimbabwe) ያለ ምንም ሲሚንቶ ወይም ማጣበቂያ እርስ በርስ በተሰካኩ ግዙፍ የድንጋይ ግንቦች እና የድንጋይ ቤቶች የምትታወቅ የመካከለኛው ዘመን የአፍሪካ የንግድ ግዛት ናት።"
+            },
+            {
+                id: 20,
+                question: "What was the primary reason Europeans began the Trans-Atlantic slave trade?",
+                options: [
+                    "To spread European art and literature",
+                    "To obtain cheap labor for large American plantations and gold mines after native populations declined",
+                    "To establish democratic institutions in the Americas",
+                    "To explore the Pacific Ocean"
+                ],
+                correctIndex: 1,
+                explanationEn: "After European diseases and harsh labor decimated Indigenous American populations, European colonial powers turned to Africa to forcibly acquire millions of laborers for sugar, tobacco, and cotton plantations and mines in the Americas.",
+                explanationAm: "አውሮፓውያን የትራንስ-አትላንቲክ የባሪያ ንግድን የጀመሩበት ዋና ምክንያት የአሜሪካ ነባር ሕዝቦች በበሽታና በከባድ ሥራ ቁጥራቸው በመመናመኑ፣ በአሜሪካ ለሚገኙ ሰፋፊ እርሻዎችና የወርቅ ማዕድን ማውጫዎች ርካሽ የሰው ጉልበት ለማግኘት ነው።"
+            },
+            {
+                id: 21,
+                question: "Which phase of the Trans-Atlantic slave trade was characterized by trade conducted through monopolistic government-backed companies?",
+                options: [
+                    "First phase (Piratic slave trade)",
+                    "Second phase (Monopolistic slave trade)",
+                    "Third phase (Free trade)",
+                    "Fourth phase (Legitimate commerce)"
+                ],
+                correctIndex: 1,
+                explanationEn: "During the second phase (17th century), European governments granted exclusive charters to state-backed monopolistic companies, such as the Dutch West India Company and the British Royal African Company.",
+                explanationAm: "በመንግሥት ድጋፍ በተቋቋሙ ብቸኛ (monopolistic) ኩባንያዎች አማካኝነት ይካሄድ የነበረው የትራንስ-አትላንቲክ የባሪያ ንግድ ምዕራፍ ሁለተኛው ምዕራፍ (Second phase - Monopolistic slave trade) ይባላል።"
+            },
+            {
+                id: 22,
+                question: "What did the Dutch trading company initially establish on the southern shores of South Africa in 1652?",
+                options: [
+                    "A military base to conquer the entire African continent",
+                    "A permanent settlement to regulate trade with the Khoisan and supply fresh provisions for ships",
+                    "A gold mining corporation",
+                    "A missionary school for local chiefs"
+                ],
+                correctIndex: 1,
+                explanationEn: "In 1652, Jan van Riebeeck and the Dutch East India Company (VOC) established a refreshment station at the Cape of Good Hope to supply fresh water, vegetables, and meat to ships sailing between Europe and the East Indies.",
+                explanationAm: "የደች የንግድ ኩባንያ በ1652 ዓ.ም በደቡብ አፍሪካ ጠረፍ ላይ ቋሚ ሰፈራ የመሠረተው ከኮይሳን ሕዝቦች ጋር የሚደረገውን ንግድ ለመቆጣጠር እና ወደ እስያ ለሚጓዙ መርከቦች ትኩስ ስንቅ ለማቅረብ ነበር።"
+            },
+            {
+                id: 23,
+                question: "Which African language super-family has its speakers living in northern Africa, the Sahara, the Horn of Africa, and around Lake Chad?",
+                options: ["Niger-Congo", "Nilo-Saharan", "Afro-Asiatic", "Khoisan"],
+                correctIndex: 2,
+                explanationEn: "The Afro-Asiatic super-family spans North Africa, the Sahara, the Horn of Africa (including Cushitic, Semitic, and Omotic languages in Ethiopia), and the Lake Chad basin (Chadic languages).",
+                explanationAm: "የአፍሮ-እስያቲክ (Afro-Asiatic) የቋንቋ ልዕለ-ቤተሰብ ተናጋሪዎች በሰሜን አፍሪካ፣ በሰሃራ፣ በአፍሪካ ቀንድ እና በቻድ ሐይቅ አካባቢ የሚኖሩ ሕዝቦችን ያጠቃልላል።"
+            },
+            {
+                id: 24,
+                question: "Which empire was established by the Rozwi clan kings of the Shona people after 1450 AD in southern Africa?",
+                options: ["Great Zimbabwe", "Ancient Ghana", "Mwene Mutapa", "Songhai Empire"],
+                correctIndex: 2,
+                explanationEn: "As Great Zimbabwe declined around 1450 AD, Nyatsimba Mutota and the Rozwi clan of the Shona people established the Mwene Mutapa (Mutapa) Empire further north in the Zambezi valley.",
+                explanationAm: "ከ1450 ዓ.ም በኋላ በደቡባዊ አፍሪካ በሾና (Shona) ሕዝቦች የሮዝዊ ጎሳ ነገሥታት የተመሠረተው ግዛት ምዌኔ ሙታፓ (Mwene Mutapa) ይባላል።"
+            },
+            {
+                id: 25,
+                question: "What was the main reason the Mamluk dynasty in Egypt started to decline?",
+                options: [
+                    "Sudden loss of all gold deposits",
+                    "Total conversion to Christianity",
+                    "Corruption, declining agricultural productivity, cattle plague, and drought",
+                    "Peaceful surrender to European explorers"
+                ],
+                correctIndex: 2,
+                explanationEn: "Internal political corruption, heavy taxation, recurring droughts, cattle plagues, and declining agricultural output weakened the Mamluk economy before the Ottoman conquest in 1517.",
+                explanationAm: "በግብፅ የነበረው የማምሉክ ሥርወ-መንግሥት መዳከም የጀመረው በሙስና፣ በግብርና ምርታማነት መቀነስ፣ በከብቶች ወረርሽኝ እና በድርቅ ምክንያት ነው።"
+            },
+            {
+                id: 26,
+                question: "Which city-state served as the main center of East African gold and ivory trade along the Swahili coast?",
+                options: ["Mogadishu", "Mombasa", "Kilwa", "Malindi"],
+                correctIndex: 2,
+                explanationEn: "Kilwa (located off the coast of present-day Tanzania) became the wealthiest and most powerful Swahili city-state by controlling the southern coastal trade in gold and ivory coming from Great Zimbabwe.",
+                explanationAm: "በስዋሂሊ የባሕር ጠረፍ ላይ የምስራቅ አፍሪካ የወርቅና የዝሆን ጥርስ ንግድ ዋና ማዕከል ሆና ያገለገለችው የከተማ-መንግሥት ኪልዋ (Kilwa) ናት።"
+            },
+            {
+                id: 27,
+                question: "What was the primary economic activity of the Khoi-Khoi people after their change of lifestyle around 1000 AD?",
+                options: ["Deep-sea fishing", "Textile manufacturing", "Sheep and cattle breeding", "Maritime trading"],
+                correctIndex: 2,
+                explanationEn: "Around 1000 AD, the Khoi-Khoi transitioned from hunting and gathering to pastoralism, specializing in breeding fat-tailed sheep and long-horned cattle.",
+                explanationAm: "የኮይ-ኮይ (Khoi-Khoi) ሕዝቦች ከ1000 ዓ.ም ገደማ ጀምሮ የአኗኗር ዘይቤያቸውን ከቀየሩ በኋላ ዋናው ኢኮኖሚያዊ ተግባራቸው የበግና የከብት እርባታ ነበር።"
+            },
+            {
+                id: 28,
+                question: "Which European nation seized the Cape Colony from Dutch settlers in 1795 for strategic military purposes?",
+                options: ["Portugal", "Spain", "Britain", "France"],
+                correctIndex: 2,
+                explanationEn: "During the French Revolutionary Wars in 1795, Britain seized the Cape Colony from the Dutch to prevent France from controlling the vital sea route to British India.",
+                explanationAm: "በ1795 ዓ.ም ወደ ህንድ የሚወስደውን ስትራቴጂካዊ የባሕር መስመር ለመቆጣጠር ሲል የኬፕ ቅኝ ግዛትን (Cape Colony) ከደች ሰፋሪዎች የነጠቀው የአውሮፓ ሀገር ብሪታንያ (Britain) ነው።"
+            },
+            {
+                id: 29,
+                question: "Which of the following was NOT one of the three main gateways or directions through which Islam entered the Horn of Africa?",
+                options: [
+                    "The Red Sea in the north",
+                    "The Gulf of Aden in the east",
+                    "The Atlantic Ocean in the west",
+                    "The Indian Ocean in the southeast"
+                ],
+                correctIndex: 2,
+                explanationEn: "Islam entered the Horn of Africa through three eastern and northern maritime trade gateways: the Red Sea (north), the Gulf of Aden (east), and the Indian Ocean (southeast)—not the Atlantic Ocean.",
+                explanationAm: "እስልምና ወደ አፍሪካ ቀንድ የገባው በሰሜን በቀይ ባሕር፣ በምሥራቅ በኤደን ባሕረ ሰላጤ እና በደቡብ ምሥራቅ በህንድ ውቅያኖስ በኩል ሲሆን በምዕራብ በአትላንቲክ ውቅያኖስ በኩል አልገባም።"
+            },
+            {
+                id: 30,
+                question: "What name did European settlers give to the Khoi-Khoi people after driving them out of their lands?",
+                options: ["Bushmen", "Bantu", "Hottentots", "Berbers"],
+                correctIndex: 2,
+                explanationEn: "Dutch and European settlers used the derogatory colonial term 'Hottentots' for the Khoi-Khoi pastoralists (while calling the San 'Bushmen').",
+                explanationAm: "የአውሮፓ ሰፋሪዎች የኮይ-ኮይ ሕዝቦችን ከመሬታቸው ካፈናቀሏቸው በኋላ 'ሆተንቶትስ' (Hottentots) የሚል ስያሜ ሰጥተዋቸው ነበር።"
+            },
+            {
+                id: 31,
+                question: "Which West African city-state civilization was famous for its walled city, leather goods, craft technology, and textiles?",
+                options: ["Timbuktu", "Gao", "Kano", "Kumbi Saleh"],
+                correctIndex: 2,
+                explanationEn: "Kano, one of the major Hausa city-states in northern Nigeria, became renowned across West and North Africa for its massive defensive city walls, dyed textiles, leatherwork, and skilled craftsmanship.",
+                explanationAm: "በግንብ በታጠረች ከተማዋ፣ በቆዳ ውጤቶቿ፣ በእደ-ጥበብ ቴክኖሎጂዋ እና በጨርቃጨርቅ ምርቶቿ የምትታወቀው የምዕራብ አፍሪካ ከተማ-መንግሥት ካኖ (Kano) ናት።"
+            },
+            {
+                id: 32,
+                question: "What term describes the triangular shape of the Trans-Atlantic slave trade connecting Europe, Africa, and the Americas?",
+                options: ["Direct commerce", "Bilateral exchange", "Triangular trade", "Coastal barter"],
+                correctIndex: 2,
+                explanationEn: "The Triangular Trade involved three legs: manufactured goods shipped from Europe to Africa, enslaved Africans transported across the Middle Passage to the Americas, and plantation cash crops sent from the Americas back to Europe.",
+                explanationAm: "አውሮፓን፣ አፍሪካን እና አሜሪካን በሦስት ማዕዘን ቅርጽ የሚያገናኘው የትራንስ-አትላንቲክ የባሪያ ንግድ 'የሦስት ማዕዘን ንግድ' (Triangular trade) ይባላል።"
+            },
+            {
+                id: 33,
+                question: "Which Islamic empire invaded and captured ancient Ghana's capital, Kumbi Saleh, in 1076?",
+                options: ["The Ottoman Empire", "The Mamluk Empire", "The Almoravid Empire", "The Funj Sultanate"],
+                correctIndex: 2,
+                explanationEn: "In 1076 AD, the Almoravids—a militant Berber Islamic movement from the western Sahara and Morocco—invaded ancient Ghana and captured its capital, Kumbi Saleh.",
+                explanationAm: "በ1076 ዓ.ም የጥንታዊቷን ጋና ዋና ከተማ ኩምቢ ሳሌህን (Kumbi Saleh) ወርሮ የያዘው እስላማዊ ግዛት አልሞራቪድ (The Almoravid Empire) ነው።"
+            },
+            {
+                id: 34,
+                question: "Which Nilo-Saharan language sub-group has speakers living in a small area in the Nuba hills, south of Sudan?",
+                options: ["Chari-Nile", "Songhay", "Saharan", "Kordofanian"],
+                correctIndex: 3,
+                explanationEn: "Within the Nilo-Saharan classification framework taught in Grade 9 History, the Kordofanian sub-group is spoken in a localized area in the Nuba Hills of southern Sudan.",
+                explanationAm: "ከናይሎ-ሰሃራን የቋንቋ ቤተሰብ ንዑስ-ቡድኖች መካከል ተናጋሪዎቹ በደቡብ ሱዳን በሚገኙት የኑባ ኮረብታዎች (Nuba hills) አካባቢ የሚኖሩት ኮርዶፋኒያን (Kordofanian) ናቸው።"
+            },
+            {
+                id: 35,
+                question: "Which African super-family includes the Bantu-speaking peoples spread across much of sub-Saharan Africa?",
+                options: ["Afro-Asiatic", "Nilo-Saharan", "Khoisan", "Niger-Congo"],
+                correctIndex: 3,
+                explanationEn: "Bantu languages form the largest branch of the Niger-Congo super-family, spoken by hundreds of millions of people across Central, Eastern, and Southern Africa.",
+                explanationAm: "ከሰሃራ በታች በሚገኙ አብዛኞቹ የአፍሪካ ክፍሎች የተሰራጩትን የባንቱ ቋንቋ ተናጋሪ ሕዝቦች የሚያካትተው የቋንቋ ልዕለ-ቤተሰብ ኒጀር-ኮንጎ (Niger-Congo) ነው።"
+            },
+            {
+                id: 36,
+                question: "What was the name of the Portuguese trading post built in 1482 on the Gold Coast to protect trade from competitors?",
+                options: ["Ceuta", "Sofala", "Mombasa", "Castle of Elmina"],
+                correctIndex: 3,
+                explanationEn: "The Castle of Elmina (São Jorge da Mina) was erected by Portugal in 1482 on the Gold Coast to secure their monopoly over West African gold and defend against rival European traders.",
+                explanationAm: "ፖርቹጋላውያን ንግዳቸውን ከተቀናቃኞች ለመጠበቅ በ1482 ዓ.ም በጎልድ ኮስት የገነቡት የንግድ ጣቢያ የኤልሚና ግንብ (Castle of Elmina) ይባላል።"
+            },
+            {
+                id: 37,
+                question: "Which African animal played a crucial role in enabling regular and organized Trans-Saharan caravan trade across the desert?",
+                options: ["The horse", "The donkey", "The elephant", "The camel"],
+                correctIndex: 3,
+                explanationEn: "The introduction of the one-humped camel ('the ship of the desert') revolutionized Trans-Saharan trade because camels could carry heavy loads and travel for days without water across extreme desert heat.",
+                explanationAm: "በሰሃራ በረሃ ውስጥ መደበኛ እና የተደራጀ የንግድ ቅፍለት እንዲካሄድ ወሳኝ ሚና የተጫወተው እንስሳ 'የበረሃ መርከብ' የሚባለው ግመል (The camel) ነው።"
+            },
+            {
+                id: 38,
+                question: "What was the primary commodity exported from West Africa across the Sahara that drove the great wealth of early empires?",
+                options: ["Silver", "Timber", "Spices", "Gold"],
+                correctIndex: 3,
+                explanationEn: "Gold mined in West African regions such as Bambuk and Bure was the single most valuable export carried northward across the Sahara, fueling the prosperity of Ghana, Mali, and Songhai.",
+                explanationAm: "ከምዕራብ አፍሪካ ተነስቶ በሰሃራ አቋርጦ የሚላክና ለጥንታዊ ግዛቶች ታላቅ ሀብት መገኘት ዋና ምክንያት የሆነው ምርት ወርቅ (Gold) ነው።"
+            },
+            {
+                id: 39,
+                question: "Which European explorer discovered a new sea route to India and the Far East around Africa in 1498?",
+                options: ["Christopher Columbus", "Ferdinand Magellan", "Amerigo Vespucci", "Vasco da Gama"],
+                correctIndex: 3,
+                explanationEn: "Portuguese navigator Vasco da Gama sailed around the Cape of Good Hope, up the East African coast, and across the Indian Ocean, arriving in Calicut, India in May 1498.",
+                explanationAm: "በ1498 ዓ.ም አፍሪካን በመዞር ወደ ህንድ እና ወደ ሩቅ ምሥራቅ የሚወስድ አዲስ የባሕር መስመር ያገኘው አውሮፓዊ አሳሽ ቫስኮ ዳ ጋማ (Vasco da Gama) ነው።"
+            },
+            {
+                id: 40,
+                question: "Which European country defeated the Portuguese and took control of Elmina on the Gold Coast in 1642?",
+                options: ["Britain", "France", "Spain", "The Dutch"],
+                correctIndex: 3,
+                explanationEn: "The Dutch captured Elmina Castle in 1637 and permanently drove the Portuguese out of the Gold Coast by 1642, becoming the dominant European trading power there.",
+                explanationAm: "ፖርቹጋላውያንን በማሸነፍ በ1642 ዓ.ም በጎልድ ኮስት የሚገኘውን የኤልሚና ግንብ የተቆጣጠረው የአውሮፓ ሀገር ደች (The Dutch / ኔዘርላንድስ) ነው።"
+            },
+            {
+                id: 41,
+                question: "Approximately how many native Africans were estimated to have been enslaved and deported out of the continent during the Trans-Atlantic slave trade?",
+                options: ["1 million", "3 million", "5 million", "More than 12 million"],
+                correctIndex: 3,
+                explanationEn: "Historical estimates indicate that more than 12 million Africans were forcibly captured and shipped across the Atlantic Ocean between the 16th and 19th centuries, causing massive demographic and social devastation.",
+                explanationAm: "በትራንስ-አትላንቲክ የባሪያ ንግድ ወቅት በግምት ከ12 ሚሊዮን በላይ አፍሪካውያን በግዳጅ ተይዘው ከአህጉሪቱ ተጭነው ወደ አሜሪካ ተወስደዋል።"
+            },
+            {
+                id: 42,
+                question: "What primary crop or agricultural product was famously introduced to West and Central Africa from America during early European contacts?",
+                options: ["Wheat", "Rice", "Barley", "Maise and cassava"],
+                correctIndex: 3,
+                explanationEn: "Through the Columbian Exchange triggered by European maritime contacts, high-yield American crops such as maize (corn) and cassava (manioc) were introduced to Africa and became staple foods.",
+                explanationAm: "በቀደምት የአውሮፓውያን ግንኙነት ወቅት ከአሜሪካ ወደ ምዕራብ እና መካከለኛው አፍሪካ የገቡት ዋና ዋና የግብርና ሰብሎች በቆሎ እና ካሳቫ (Maise and cassava) ናቸው።"
+            },
+            {
+                id: 43,
+                question: "Which of the following regions was NOT one of the main sources of slaves transported across the Sahara in medieval times?",
+                options: ["Nubia", "West Africa", "Northeast Africa", "Antarctica"],
+                correctIndex: 3,
+                explanationEn: "Medieval Trans-Saharan trade drew captives from West Africa, Nubia, and Northeast Africa—obviously never from Antarctica, which had no human population.",
+                explanationAm: "በመካከለኛው ዘመን በሰሃራ አቋርጠው ይሸጡ የነበሩ ባሪያዎች ከምዕራብ አፍሪካ፣ ከኑቢያ እና ከሰሜን ምሥራቅ አፍሪካ ይመጡ ነበር እንጂ ሰው ከማይኖርበት አንታርክቲካ (Antarctica) አልነበረም።"
+            },
+            {
+                id: 44,
+                question: "Why did the Boers leave the Cape area in 1835 and move northward in the Great Trek?",
+                options: [
+                    "To search for gold",
+                    "To escape tropical diseases",
+                    "To establish trade with India",
+                    "In opposition to British policies abolishing slavery and favoring racial equality"
+                ],
+                correctIndex: 3,
+                explanationEn: "Dutch-descended settlers (Boers) embarked on the Great Trek in 1835 largely because they resented British colonial rule, especially Britain's abolition of slavery in 1834 and legal reforms granting rights to non-white inhabitants.",
+                explanationAm: "ቦየሮች (Boers) በ1835 ዓ.ም የኬፕ አካባቢን ለቀው ወደ ሰሜን (Great Trek) የተጓዙት እንግሊዝ ባርነትን በማስቀረቷ እና የዘር እኩልነትን የሚደግፉ ፖሊሲዎችን በመቃወማቸው ነው።"
+            },
+            {
+                id: 45,
+                question: "Which of the following is a prominent example of cultural diffusion formed from Arabic, Persian, and Bantu interactions?",
+                options: ["Amharic", "Coptic", "Berber", "Swahili"],
+                correctIndex: 3,
+                explanationEn: "Swahili culture and the Kiswahili language emerged along the East African coast through centuries of trade and cultural blending between indigenous Bantu-speaking peoples and Arab and Persian merchants.",
+                explanationAm: "በምሥራቅ አፍሪካ የባሕር ጠረፍ ላይ በነባር የባንቱ ሕዝቦች እንዲሁም በአረብ እና በፋርስ (Persian) ነጋዴዎች መካከል በተፈጠረ የባህል ውህደት የታወቀው ምሳሌ ስዋሂሊ (Swahili) ነው።"
+            }
+        ];
+
+        // Application State
+        let currentQuestionIndex = 0;
+        let userAnswers = new Array(quizData.length).fill(null); // Stores selected option index (0-3) or null
+        let isReviewMode = false;
+        let studentInfo = { name: "", id: "" };
+        let narratorEnabled = true;
+        let britishFemaleVoice = null;
+
+        // Initialize British Female Voice Narrator
+        function initVoices() {
+            if (!('speechSynthesis' in window)) return;
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+
+            // Priority list for authentic British female voices across browsers/OS
+            const preferredNames = [
+                'Google UK English Female',
+                'Microsoft Libby Online (Natural)',
+                'Microsoft Sonia Online (Natural)',
+                'Microsoft Hazel',
+                'Serena',
+                'Kate',
+                'Stephanie',
+                'Fiona',
+                'Martha'
+            ];
+
+            for (const name of preferredNames) {
+                const match = voices.find(v => v.name.includes(name));
+                if (match) {
+                    britishFemaleVoice = match;
+                    return;
+                }
+            }
+
+            // Fallback: Any en-GB voice that isn't explicitly male
+            const gbVoices = voices.filter(v => v.lang === 'en-GB' || v.lang === 'en_GB');
+            const nonMaleGb = gbVoices.find(v => !/male|daniel|oliver|arthur|george|ryan/i.test(v.name));
+            britishFemaleVoice = nonMaleGb || gbVoices[0] || voices.find(v => v.lang.startsWith('en'));
+        }
+
+        if ('speechSynthesis' in window) {
+            initVoices();
+            window.speechSynthesis.onvoiceschanged = initVoices;
+        }
+
+        function speakText(text) {
+            if (!narratorEnabled || !('speechSynthesis' in window)) return;
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            if (britishFemaleVoice) {
+                utterance.voice = britishFemaleVoice;
+            }
+            utterance.lang = 'en-GB';
+            utterance.rate = 0.96;
+            utterance.pitch = 1.05;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function toggleNarrator() {
+            narratorEnabled = !narratorEnabled;
+            const icon = document.getElementById('narratorIcon');
+            const label = document.getElementById('narratorLabel');
+            const btn = document.getElementById('narratorToggleBtn');
+
+            if (narratorEnabled) {
+                icon.className = 'fa-solid fa-volume-high';
+                label.textContent = 'Narrator: ON';
+                btn.classList.remove('bg-slate-100', 'text-slate-500', 'border-slate-200');
+                btn.classList.add('bg-indigo-50', 'text-indigo-700', 'border-indigo-200');
+                showToast('British female narrator enabled.');
+                speakCurrentQuestion();
+            } else {
+                window.speechSynthesis.cancel();
+                icon.className = 'fa-solid fa-volume-xmark';
+                label.textContent = 'Narrator: OFF';
+                btn.classList.remove('bg-indigo-50', 'text-indigo-700', 'border-indigo-200');
+                btn.classList.add('bg-slate-100', 'text-slate-500', 'border-slate-200');
+                showToast('Narrator muted.');
+            }
+        }
+
+        function speakCurrentQuestion() {
+            const q = quizData[currentQuestionIndex];
+            const letters = ['A', 'B', 'C', 'D'];
+            const optionsSpeech = q.options.map((opt, idx) => `Option ${letters[idx]}: ${opt}.`).join(' ');
+            speakText(`Question ${q.id}. ${q.question} ${optionsSpeech}`);
+        }
+
+        function speakExplanation() {
+            const q = quizData[currentQuestionIndex];
+            const letters = ['A', 'B', 'C', 'D'];
+            speakText(`The correct answer is Option ${letters[q.correctIndex]}, ${q.options[q.correctIndex]}. ${q.explanationEn}`);
+        }
+
+        // Custom Toast Notification Helper
+        let toastTimeout;
+        function showToast(msg, type = 'info') {
+            const banner = document.getElementById('toastBanner');
+            const msgEl = document.getElementById('toastMessage');
+            const iconEl = document.getElementById('toastIcon');
+
+            msgEl.textContent = msg;
+            if (type === 'error') {
+                iconEl.className = 'fa-solid fa-circle-exclamation text-rose-400 text-lg';
+            } else if (type === 'success') {
+                iconEl.className = 'fa-solid fa-circle-check text-emerald-400 text-lg';
+            } else {
+                iconEl.className = 'fa-solid fa-circle-info text-indigo-400 text-lg';
+            }
+
+            banner.classList.remove('hidden');
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                banner.classList.add('hidden');
+            }, 3500);
+        }
+
+        // Start Quiz Validation & Transition
+        function startQuiz() {
+            const nameInput = document.getElementById('studentName').value.trim();
+            const idInput = document.getElementById('studentId').value.trim();
+
+            if (!nameInput || !idInput) {
+                showToast('Please enter both your Full Name and Student ID Number to start.', 'error');
+                return;
+            }
+
+            studentInfo = { name: nameInput, id: idInput };
+            document.getElementById('displayStudentName').textContent = studentInfo.name;
+            document.getElementById('displayStudentId').textContent = `ID: ${studentInfo.id}`;
+
+            // Reset state
+            currentQuestionIndex = 0;
+            userAnswers = new Array(quizData.length).fill(null);
+            isReviewMode = false;
+
+            switchSection('quizScreen');
+            renderQuestionPills();
+            renderQuestion();
+            speakText(`Welcome ${studentInfo.name}. Let us begin Grade 9 History Unit 5. Question 1. ${quizData[0].question}`);
+        }
+
+        function switchSection(sectionId) {
+            ['welcomeScreen', 'quizScreen', 'resultsScreen', 'teacherScreen'].forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+            });
+            document.getElementById(sectionId).classList.remove('hidden');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Render Quick Navigation Pills
+        function renderQuestionPills() {
+            const container = document.getElementById('questionPillContainer');
+            container.innerHTML = '';
+
+            quizData.forEach((q, idx) => {
+                const btn = document.createElement('button');
+                btn.textContent = q.id;
+                btn.onclick = () => {
+                    currentQuestionIndex = idx;
+                    renderQuestion();
+                };
+
+                let baseClasses = 'w-8 h-8 rounded-lg text-xs font-bold shrink-0 transition flex items-center justify-center border ';
+                if (idx === currentQuestionIndex) {
+                    baseClasses += 'ring-2 ring-indigo-500 ring-offset-1 ';
+                }
+
+                const ans = userAnswers[idx];
+                if (ans === null) {
+                    baseClasses += idx === currentQuestionIndex
+                        ? 'bg-indigo-600 text-white border-indigo-600'
+                        : 'bg-slate-50 text-slate-600 border-slate-200 hover:bg-slate-100';
+                } else if (ans === q.correctIndex) {
+                    baseClasses += 'bg-emerald-500 text-white border-emerald-600';
+                } else {
+                    baseClasses += 'bg-rose-500 text-white border-rose-600';
+                }
+
+                btn.className = baseClasses;
+                container.appendChild(btn);
+            });
+
+            // Auto-scroll active pill into view
+            const activePill = container.children[currentQuestionIndex];
+            if (activePill) {
+                activePill.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+            }
+        }
+
+        // Render Current Question & Options
+        function renderQuestion() {
+            const q = quizData[currentQuestionIndex];
+            const selectedAnswer = userAnswers[currentQuestionIndex];
+            const isLocked = selectedAnswer !== null || isReviewMode;
+
+            // Update Progress & Counters
+            document.getElementById('currentQNum').textContent = q.id;
+            const answeredTotal = userAnswers.filter(a => a !== null).length;
+            const correctTotal = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizData[idx].correctIndex ? 1 : 0), 0);
+
+            document.getElementById('answeredCount').textContent = answeredTotal;
+            document.getElementById('liveScore').textContent = correctTotal;
+
+            const pct = Math.round(((currentQuestionIndex + 1) / quizData.length) * 100);
+            document.getElementById('progressPercent').textContent = `${pct}% Viewed`;
+            document.getElementById('progressBar').style.width = `${pct}%`;
+
+            // Update Question Header & Text
+            document.getElementById('qBadge').textContent = `Question ${q.id}`;
+            document.getElementById('questionText').textContent = q.question;
+
+            const statusBadge = document.getElementById('qStatusBadge');
+            if (selectedAnswer !== null) {
+                statusBadge.classList.remove('hidden');
+                if (selectedAnswer === q.correctIndex) {
+                    statusBadge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-emerald-100 text-emerald-800 border border-emerald-200';
+                    statusBadge.innerHTML = '<i class="fa-solid fa-check mr-1"></i> Correct (Locked)';
+                } else {
+                    statusBadge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-rose-100 text-rose-800 border border-rose-200';
+                    statusBadge.innerHTML = '<i class="fa-solid fa-xmark mr-1"></i> Incorrect (Locked)';
+                }
+            } else if (isReviewMode) {
+                statusBadge.classList.remove('hidden');
+                statusBadge.className = 'px-3 py-1 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 border border-amber-200';
+                statusBadge.innerHTML = '<i class="fa-solid fa-forward mr-1"></i> Skipped';
+            } else {
+                statusBadge.classList.add('hidden');
+            }
+
+            // Render Clickable Options
+            const optionsContainer = document.getElementById('optionsContainer');
+            optionsContainer.innerHTML = '';
+            const letters = ['A', 'B', 'C', 'D'];
+
+            q.options.forEach((optionText, idx) => {
+                const btn = document.createElement('button');
+                btn.disabled = isLocked;
+
+                let btnStyle = 'w-full text-left p-4 sm:p-5 rounded-2xl border-2 transition-all flex items-center justify-between gap-4 ';
+                let badgeStyle = 'w-9 h-9 rounded-xl font-extrabold text-sm flex items-center justify-center shrink-0 transition ';
+                let rightIcon = '';
+
+                if (!isLocked) {
+                    // Interactive un-answered state
+                    btnStyle += 'bg-white border-slate-200 hover:border-indigo-500 hover:bg-indigo-50/40 cursor-pointer shadow-sm hover:shadow active:scale-[0.99]';
+                    badgeStyle += 'bg-slate-100 text-slate-700 group-hover:bg-indigo-600 group-hover:text-white';
+                } else {
+                    // Locked state: highlight correct answer in emerald, wrong selected answer in rose
+                    btnStyle += 'cursor-not-allowed ';
+                    if (idx === q.correctIndex) {
+                        btnStyle += 'bg-emerald-50 border-emerald-500 text-emerald-950 shadow-sm';
+                        badgeStyle += 'bg-emerald-600 text-white';
+                        rightIcon = '<span class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white text-xs font-bold shrink-0"><i class="fa-solid fa-check mr-1"></i>Correct</span>';
+                    } else if (idx === selectedAnswer) {
+                        btnStyle += 'bg-rose-50 border-rose-500 text-rose-950';
+                        badgeStyle += 'bg-rose-600 text-white';
+                        rightIcon = '<span class="px-2.5 py-1 rounded-lg bg-rose-600 text-white text-xs font-bold shrink-0"><i class="fa-solid fa-xmark mr-1"></i>Your Choice</span>';
+                    } else {
+                        btnStyle += 'bg-slate-50 border-slate-200 text-slate-400 opacity-70';
+                        badgeStyle += 'bg-slate-200 text-slate-500';
+                    }
+                }
+
+                btn.className = `group ${btnStyle}`;
+                btn.innerHTML = `
+                    <div class="flex items-center space-x-3.5">
+                        <span class="${badgeStyle}">${letters[idx]}</span>
+                        <span class="font-semibold text-sm sm:text-base leading-snug">${optionText}</span>
+                    </div>
+                    ${rightIcon}
+                `;
+
+                if (!isLocked) {
+                    btn.onclick = () => handleOptionSelect(idx);
+                }
+
+                optionsContainer.appendChild(btn);
+            });
+
+            // Show or Hide Instant Feedback Box
+            const feedbackBox = document.getElementById('feedbackBox');
+            if (isLocked) {
+                feedbackBox.classList.remove('hidden');
+                const feedbackIcon = document.getElementById('feedbackIcon');
+                const feedbackTitle = document.getElementById('feedbackTitle');
+
+                if (selectedAnswer === q.correctIndex) {
+                    feedbackBox.className = 'mt-6 rounded-2xl p-5 sm:p-6 border-2 border-emerald-200 bg-emerald-50/70 transition-all';
+                    feedbackIcon.className = 'fa-solid fa-circle-check text-emerald-600 text-2xl';
+                    feedbackTitle.className = 'font-extrabold text-base sm:text-lg text-emerald-900';
+                    feedbackTitle.textContent = 'Excellent! Correct Answer.';
+                } else if (selectedAnswer !== null) {
+                    feedbackBox.className = 'mt-6 rounded-2xl p-5 sm:p-6 border-2 border-rose-200 bg-rose-50/70 transition-all';
+                    feedbackIcon.className = 'fa-solid fa-circle-xmark text-rose-600 text-2xl';
+                    feedbackTitle.className = 'font-extrabold text-base sm:text-lg text-rose-900';
+                    feedbackTitle.textContent = `Incorrect! The correct answer is ${letters[q.correctIndex]}.`;
+                } else {
+                    feedbackBox.className = 'mt-6 rounded-2xl p-5 sm:p-6 border-2 border-amber-200 bg-amber-50/70 transition-all';
+                    feedbackIcon.className = 'fa-solid fa-circle-info text-amber-600 text-2xl';
+                    feedbackTitle.className = 'font-extrabold text-base sm:text-lg text-amber-900';
+                    feedbackTitle.textContent = `Question Skipped — Correct answer is ${letters[q.correctIndex]}.`;
+                }
+
+                document.getElementById('explanationEn').textContent = q.explanationEn;
+                document.getElementById('explanationAm').textContent = q.explanationAm;
+            } else {
+                feedbackBox.classList.add('hidden');
+            }
+
+            // Navigation Button States
+            document.getElementById('prevBtn').disabled = currentQuestionIndex === 0;
+            const skipBtn = document.getElementById('skipBtn');
+            const nextBtnLabel = document.getElementById('nextBtnLabel');
+
+            if (currentQuestionIndex === quizData.length - 1) {
+                skipBtn.classList.add('hidden');
+            } else {
+                skipBtn.classList.remove('hidden');
+                nextBtnLabel.textContent = isLocked ? 'Next Question' : 'Jump Next / Skip';
+            }
+
+            renderQuestionPills();
+        }
+
+        // Irreversible Instant Grading Selection Handler
+        function handleOptionSelect(selectedIndex) {
+            if (userAnswers[currentQuestionIndex] !== null) return; // Enforce irreversibility
+
+            userAnswers[currentQuestionIndex] = selectedIndex;
+            const q = quizData[currentQuestionIndex];
+            const isCorrect = selectedIndex === q.correctIndex;
+            const letters = ['A', 'B', 'C', 'D'];
+
+            renderQuestion();
+
+            // British Narrator Instant Feedback
+            if (isCorrect) {
+                speakText(`Correct! ${q.explanationEn}`);
+            } else {
+                speakText(`Incorrect. The correct answer is ${letters[q.correctIndex]}, ${q.options[q.correctIndex]}. ${q.explanationEn}`);
+            }
+        }
+
+        function prevQuestion() {
+            if (currentQuestionIndex > 0) {
+                window.speechSynthesis.cancel();
+                currentQuestionIndex--;
+                renderQuestion();
+            }
+        }
+
+        function nextQuestion() {
+            if (currentQuestionIndex < quizData.length - 1) {
+                window.speechSynthesis.cancel();
+                currentQuestionIndex++;
+                renderQuestion();
+            }
+        }
+
+        // Submit Quiz & Auto-Grade
+        function submitQuiz() {
+            window.speechSynthesis.cancel();
+
+            const totalQuestions = quizData.length;
+            let correctCount = 0;
+            userAnswers.forEach((ans, idx) => {
+                if (ans === quizData[idx].correctIndex) correctCount++;
+            });
+
+            const wrongOrSkipped = totalQuestions - correctCount;
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+
+            // Populate Results Screen
+            document.getElementById('resultStudentBanner').textContent = `${studentInfo.name} • Student ID: ${studentInfo.id}`;
+            document.getElementById('finalScoreFraction').textContent = `${correctCount} / ${totalQuestions}`;
+            document.getElementById('finalPercentage').textContent = `${percentage}%`;
+            document.getElementById('finalCorrect').textContent = correctCount;
+            document.getElementById('finalWrong').textContent = wrongOrSkipped;
+
+            const remarkBox = document.getElementById('gradeRemarkBox');
+            const gradeLetter = document.getElementById('gradeLetter');
+            const gradeMessage = document.getElementById('gradeMessage');
+
+            if (percentage >= 85) {
+                remarkBox.className = 'rounded-2xl p-5 mb-8 text-center border bg-emerald-50 border-emerald-200 text-emerald-900';
+                gradeLetter.textContent = 'Grade: A (Excellent Mastery)';
+                gradeMessage.textContent = 'Outstanding command of Grade 9 History Unit 5! You are well prepared.';
+            } else if (percentage >= 70) {
+                remarkBox.className = 'rounded-2xl p-5 mb-8 text-center border bg-indigo-50 border-indigo-200 text-indigo-900';
+                gradeLetter.textContent = 'Grade: B (Very Good)';
+                gradeMessage.textContent = 'Great job! Review the few missed questions to achieve full mastery.';
+            } else if (percentage >= 50) {
+                remarkBox.className = 'rounded-2xl p-5 mb-8 text-center border bg-amber-50 border-amber-200 text-amber-900';
+                gradeLetter.textContent = 'Grade: C (Satisfactory)';
+                gradeMessage.textContent = 'Good effort. Read through the bilingual explanations to strengthen your understanding.';
+            } else {
+                remarkBox.className = 'rounded-2xl p-5 mb-8 text-center border bg-rose-50 border-rose-200 text-rose-900';
+                gradeLetter.textContent = 'Grade: D (Needs Review)';
+                gradeMessage.textContent = 'Keep practicing! Use the review mode and bilingual explanations to study Unit 5 carefully.';
+            }
+
+            // Save Submission Record for Teacher Dashboard
+            saveSubmissionRecord({
+                name: studentInfo.name,
+                id: studentInfo.id,
+                score: correctCount,
+                total: totalQuestions,
+                percentage: percentage,
+                timestamp: new Date().toLocaleString()
+            });
+
+            switchSection('resultsScreen');
+            speakText(`Congratulations ${studentInfo.name}. You have completed the assessment with a score of ${correctCount} out of ${totalQuestions}, or ${percentage} percent. You may now send your score to your teacher via email.`);
+        }
+
+        // Send Score via Email (mesayferedegn2@gmail.com)
+        function sendScoreViaEmail() {
+            const totalQuestions = quizData.length;
+            const correctCount = userAnswers.reduce((acc, ans, idx) => acc + (ans === quizData[idx].correctIndex ? 1 : 0), 0);
+            const percentage = Math.round((correctCount / totalQuestions) * 100);
+            const answeredCount = userAnswers.filter(a => a !== null).length;
+
+            const recipient = 'mesayferedegn2@gmail.com';
+            const subject = encodeURIComponent(`Grade 9 History Unit 5 Quiz Result - ${studentInfo.name} (${studentInfo.id})`);
+            const body = encodeURIComponent(
+`Dear Teacher,
+
+Please find below the official assessment report for Grade 9 History — Unit 5 (Peoples and States of Africa to 1500):
+
+--------------------------------------------------
+STUDENT DETAILS
+--------------------------------------------------
+Full Name: ${studentInfo.name}
+Student ID Number: ${studentInfo.id}
+Date & Time: ${new Date().toLocaleString()}
+
+--------------------------------------------------
+ASSESSMENT SCORE SUMMARY
+--------------------------------------------------
+Questions Attempted: ${answeredCount} / ${totalQuestions}
+Final Score: ${correctCount} / ${totalQuestions}
+Percentage: ${percentage}%
+--------------------------------------------------
+
+Sent from Grade 9 History Interactive Quiz Portal.`
+            );
+
+            window.location.href = `mailto:${recipient}?subject=${subject}&body=${body}`;
+            showToast('Opening your email client to send score to mesayferedegn2@gmail.com', 'success');
+        }
+
+        function reviewAnswers() {
+            isReviewMode = true;
+            currentQuestionIndex = 0;
+            switchSection('quizScreen');
+            renderQuestion();
+        }
+
+        function retakeQuiz() {
+            window.speechSynthesis.cancel();
+            document.getElementById('studentName').value = '';
+            document.getElementById('studentId').value = '';
+            switchSection('welcomeScreen');
+        }
+
+        // Teacher Dashboard Storage & Rendering
+        const STORAGE_KEY = 'g9_history_u5_submissions_v1';
+
+        function getSubmissionRecords() {
+            try {
+                return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveSubmissionRecord(record) {
+            const records = getSubmissionRecords();
+            records.unshift(record);
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+        }
+
+        let previousScreenBeforeTeacher = 'welcomeScreen';
+        function openTeacherDashboard() {
+            ['welcomeScreen', 'quizScreen', 'resultsScreen'].forEach(id => {
+                if (!document.getElementById(id).classList.contains('hidden')) {
+                    previousScreenBeforeTeacher = id;
+                }
+            });
+            renderTeacherTable();
+            switchSection('teacherScreen');
+        }
+
+        function closeTeacherDashboard() {
+            switchSection(previousScreenBeforeTeacher);
+        }
+
+        function renderTeacherTable() {
+            const records = getSubmissionRecords();
+            const tbody = document.getElementById('teacherTableBody');
+            document.getElementById('teacherTotalSubs').textContent = records.length;
+
+            if (records.length === 0) {
+                document.getElementById('teacherAvgScore').textContent = '0%';
+                tbody.innerHTML = `
+                    <tr>
+                        <td colspan="6" class="py-8 text-center text-slate-500">
+                            No student submissions recorded in this browser yet.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            const avg = Math.round(records.reduce((sum, r) => sum + r.percentage, 0) / records.length);
+            document.getElementById('teacherAvgScore').textContent = `${avg}%`;
+
+            tbody.innerHTML = records.map((r, index) => {
+                const badgeColor = r.percentage >= 70
+                    ? 'bg-emerald-100 text-emerald-800'
+                    : r.percentage >= 50
+                        ? 'bg-amber-100 text-amber-800'
+                        : 'bg-rose-100 text-rose-800';
+
+                return `
+                    <tr class="hover:bg-slate-50 transition">
+                        <td class="py-3.5 px-4 font-bold text-slate-900">${escapeHtml(r.name)}</td>
+                        <td class="py-3.5 px-4 font-mono text-xs text-slate-600">${escapeHtml(r.id)}</td>
+                        <td class="py-3.5 px-4 font-bold text-indigo-600">${r.score} / ${r.total}</td>
+                        <td class="py-3.5 px-4">
+                            <span class="px-2.5 py-1 rounded-lg text-xs font-bold ${badgeColor}">${r.percentage}%</span>
+                        </td>
+                        <td class="py-3.5 px-4 text-xs text-slate-500">${escapeHtml(r.timestamp)}</td>
+                        <td class="py-3.5 px-4 text-right">
+                            <button onclick="emailSingleRecord(${index})"
+                                class="px-3 py-1.5 rounded-lg bg-indigo-50 hover:bg-indigo-100 text-indigo-700 text-xs font-bold transition">
+                                <i class="fa-solid fa-envelope mr-1"></i> Email
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        }
+
+        function emailSingleRecord(index) {
+            const r = getSubmissionRecords()[index];
+            if (!r) return;
+            const subject = encodeURIComponent(`Grade 9 History Unit 5 Score - ${r.name} (${r.id})`);
+            const body = encodeURIComponent(
+`Student Name: ${r.name}
+Student ID: ${r.id}
+Score: ${r.score} / ${r.total} (${r.percentage}%)
+Completed: ${r.timestamp}`
+            );
+            window.location.href = `mailto:mesayferedegn2@gmail.com?subject=${subject}&body=${body}`;
+        }
+
+        function exportResultsCSV() {
+            const records = getSubmissionRecords();
+            if (!records.length) {
+                showToast('No records available to export.', 'error');
+                return;
+            }
+            const headers = ['Full Name', 'Student ID', 'Score', 'Total', 'Percentage', 'Timestamp'];
+            const rows = records.map(r => [
+                `"${r.name.replace(/"/g, '""')}"`,
+                `"${r.id.replace(/"/g, '""')}"`,
+                r.score,
+                r.total,
+                `${r.percentage}%`,
+                `"${r.timestamp}"`
+            ]);
+            const csvContent = 'data:text/csv;charset=utf-8,' + [headers.join(','), ...rows.map(e => e.join(','))].join('\n');
+            const encodedUri = encodeURI(csvContent);
+            const link = document.createElement('a');
+            link.setAttribute('href', encodedUri);
+            link.setAttribute('download', 'Grade9_History_Unit5_Results.csv');
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            showToast('Results exported as CSV.', 'success');
+        }
+
+        function clearTeacherRecords() {
+            localStorage.removeItem(STORAGE_KEY);
+            renderTeacherTable();
+            showToast('Teacher dashboard log cleared.');
+        }
+
+        function escapeHtml(str) {
+            const div = document.createElement('div');
+            div.textContent = str;
+            return div.innerHTML;
+        }
+    </script>
+</body>
+</html>
